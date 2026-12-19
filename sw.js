@@ -1,5 +1,5 @@
 /* Leidžia programėlei veikti be interneto ir greitai atsidaryti. Pakeitus failus, padidinkite V. */
-const V='ispanu-v1';
+const V='ispanu-v2';
 const CORE=['./','index.html','manifest.webmanifest','fonts/ahn-latin.woff2','fonts/ahn-latin-ext.woff2','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
