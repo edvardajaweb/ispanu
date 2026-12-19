@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ispanų kalba</title>
+<meta name="description" content="Paprasta programėlė išmokti ispaniškų frazių iš lietuvių kalbos: pagalba, kasdienybė ir darbas virtuvėje.">
+<meta name="theme-color" content="#ffc400">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ispanų">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/ahn-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"AHN";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/ahn-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"AHN";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/ahn-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--card:light-dark(#f1f1ee,#1c1c1c);--line:light-dark(#9a9a96,#6a6a6a);--sun:#ffc400;--red:#c8102e;--say:light-dark(#a1001c,#ff9b9b);--okc:#1f7a2e;--ok:light-dark(#dcf5d3,#123d18);--bad:light-dark(#ffe1e1,#4d1414);--blue:light-dark(#1e4fc2,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:24px/1.4 "AHN","Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,textarea,input{font:inherit;color:inherit}
+button,a,summary{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:5px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--sun);color:#000;padding:calc(18px + env(safe-area-inset-top)) 16px 0}
+header .in{max-width:760px;margin:0 auto}
+header h1{margin:0 0 14px;font-size:40px;line-height:1.05;font-weight:800}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;min-height:70px;border:0;border-radius:18px 18px 0 0;background:rgba(0,0,0,.14);color:#000;font-weight:800;font-size:26px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px calc(60px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+.nosound{display:none;background:#fff3c4;color:#000;padding:14px;border-radius:12px;font-size:21px;margin-top:14px}
+
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--card);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font-size:44px;line-height:1;font-weight:800}
+.stat span{font-size:21px}
+.stat .st{color:#d29d00}
+.cta{display:none;width:100%;margin-top:14px;text-align:start;padding:16px 18px;border-radius:20px;border:4px solid var(--blue);background:var(--bg);cursor:pointer}
+.cta.on{display:block}
+.cta b{display:block;font-size:28px;color:var(--blue)}
+.cta span{font-size:21px}
+.cta.res{border-color:var(--red);background:var(--red);color:#fff}
+.cta.res b{color:#fff}
+.inst{display:none;margin-top:14px;padding:16px 18px;border-radius:20px;background:var(--card);border:4px dashed var(--line)}
+.inst.on{display:block}
+.inst b{display:block;font-size:26px}
+.inst span{font-size:21px;display:block;margin-top:4px}
+h2.track{font-size:30px;margin:28px 0 4px}
+.trackp{margin:0 0 12px;font-size:21px}
+.lvls{display:grid;gap:14px}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;text-align:start;padding:16px;border-radius:20px;border:4px solid var(--line);background:var(--bg);cursor:pointer}
+.lvl>span:last-child{display:block}
+.lvl .n{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:800;border:4px solid var(--ink)}
+.lvl .n svg{width:40px;height:40px}
+.lvl.star .n{background:var(--bg);border-color:var(--sun)}
+.lvl.nextl{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
+.lvl.lock{opacity:.5}
+.lvl .t{display:block;font-size:28px;font-weight:800;line-height:1.15}
+.lvl .s{display:block;font-size:21px;margin-top:4px}
+.lvl .go{display:inline-block;margin-top:8px;background:var(--red);color:#fff;font-weight:800;padding:6px 16px;border-radius:30px;font-size:22px}
+.mbar{display:block;height:14px;border-radius:8px;background:var(--card);overflow:hidden;margin-top:8px;border:2px solid var(--line)}
+.mbar i{display:block;height:100%;background:var(--okc)}
+.msg{background:var(--card);border-radius:14px;padding:14px;margin-top:14px;font-size:22px;display:none}
+.msg.on{display:block}
+
+.slow{min-height:60px;padding:6px 20px;border:4px solid var(--ink);border-radius:40px;background:none;cursor:pointer;font-weight:800;margin-top:16px}
+.slow[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.addr{margin:16px 0 24px;border:5px solid var(--red);border-radius:20px;padding:18px}
+.addr h2{margin:0 0 6px;font-size:32px}
+.addr .es{font-size:34px;font-weight:800;line-height:1.2;white-space:pre-line;overflow-wrap:anywhere}
+.addr .lt{font-size:28px;color:var(--say);font-weight:700;margin-top:8px;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:64px;padding:8px 20px;border-radius:16px;border:4px solid var(--ink);background:var(--bg);font-weight:800;cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn svg{width:30px;height:30px;vertical-align:-6px;margin-right:6px}
+.edit{display:none;margin-top:14px}.edit.on{display:block}
+.edit label,.bk label{display:block;font-weight:800;margin:10px 0 6px}
+.edit textarea,.bk textarea{width:100%;min-height:140px;font-size:26px;padding:12px;border:4px solid var(--line);border-radius:12px;background:var(--bg)}
+.bk textarea{min-height:90px;font-size:18px;word-break:break-all}
+.edit small{display:block;font-size:20px;margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;border-bottom:3px solid var(--line)}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:21px;padding:12px 18px;border-radius:30px;background:var(--card)}
+h2.cat{font-size:32px;margin:28px 0 10px;scroll-margin-top:84px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;content-visibility:auto;contain-intrinsic-size:auto 170px}
+.card .lt{font-size:24px}
+.card .es{font-size:36px;font-weight:800;line-height:1.15;margin:2px 0}
+.pr{font-size:28px;color:var(--say);font-weight:700}
+.pr b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;font-weight:800}
+.play{width:80px;height:80px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.play svg{width:40px;height:40px}
+.play.on{outline:6px solid var(--sun)}
+.tip{font-size:21px;margin:10px 2px 0}
+.sos{margin-top:30px;background:var(--red);color:#fff;border-radius:18px;padding:18px}
+.sos b{font-size:50px;display:block;line-height:1}
+.bk{margin-top:30px;border:3px solid var(--line);border-radius:18px;padding:14px 16px}
+.bk summary{font-weight:800;cursor:pointer;min-height:44px}
+.bk p{font-size:21px}
+
+.les{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.les.on{display:flex}
+.ltop{display:flex;align-items:center;gap:10px;padding:12px 14px;max-width:760px;width:100%;margin:0 auto}
+.ltop .x{width:62px;height:62px;border-radius:50%;border:4px solid var(--ink);background:none;font-size:32px;font-weight:800;cursor:pointer;flex:none;line-height:1}
+.dots{flex:1;display:flex;gap:4px}
+.dots i{flex:1;height:30px;border-radius:8px;border:3px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:800;color:#fff}
+.dots i.ok{background:var(--okc);border-color:var(--okc)}
+.dots i.no{background:var(--red);border-color:var(--red)}
+.dots i.cur{border-color:var(--ink);border-width:4px}
+.combo{max-width:760px;width:100%;margin:0 auto;padding:0 16px;font-size:22px;font-weight:800;min-height:32px;color:var(--okc)}
+.lbody{flex:1;max-width:760px;width:100%;margin:0 auto;padding:6px 16px 20px}
+.kick{font-size:24px;font-weight:800;color:var(--say);margin:6px 0}
+.q{font-size:36px;font-weight:800;line-height:1.15;margin:4px 0 16px}
+.big{font-size:46px;font-weight:800;line-height:1.1;margin:6px 0 4px;overflow-wrap:anywhere}
+.lbody .pr{font-size:32px}
+.hear{display:flex;gap:16px;align-items:center;margin:12px 0}
+.hear .play{width:100px;height:100px}.hear .play svg{width:50px;height:50px}
+.hear.sm .play{width:76px;height:76px}.hear.sm .play svg{width:38px;height:38px}
+.hear.ear .play{width:130px;height:130px}.hear.ear .play svg{width:64px;height:64px}
+.hid{display:none}
+.opts{display:grid;gap:14px;margin-top:14px}
+.opt{text-align:start;padding:16px 18px;min-height:90px;border-radius:18px;border:4px solid var(--line);background:var(--bg);cursor:pointer;box-shadow:0 5px 0 var(--line)}
+.opt b{display:block;font-size:32px;line-height:1.15}
+.opt span{font-size:26px;color:var(--say);font-weight:700}
+.opt.ok{border-color:var(--okc);background:var(--ok);box-shadow:0 5px 0 var(--okc)}
+.opt.no{border-color:var(--red);background:var(--bad);box-shadow:0 5px 0 var(--red)}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.ok):not(.no){opacity:.45}
+.built{min-height:96px;border-bottom:4px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;padding:8px 0 14px}
+.bank{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.tile{font-size:30px;font-weight:800;padding:10px 18px;min-height:64px;border-radius:14px;border:4px solid var(--line);background:var(--bg);box-shadow:0 4px 0 var(--line);cursor:pointer}
+.tile.used{visibility:hidden}
+.built.ok .tile{border-color:var(--okc);background:var(--ok)}
+.built.no .tile{border-color:var(--red);background:var(--bad)}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.pcol{display:grid;gap:12px;align-content:start}
+.pt{min-height:84px;padding:10px 12px;border-radius:16px;border:4px solid var(--line);background:var(--bg);box-shadow:0 4px 0 var(--line);font-size:24px;font-weight:800;line-height:1.15;cursor:pointer;overflow-wrap:anywhere}
+.pt.sel{border-color:var(--blue);box-shadow:0 4px 0 var(--blue);background:light-dark(#e6edff,#14234d)}
+.pt.ok{border-color:var(--okc);background:var(--ok);box-shadow:none;opacity:.6}
+.pt.no{border-color:var(--red);background:var(--bad)}
+.ans{width:100%;font-size:34px;font-weight:800;padding:14px 16px;border:4px solid var(--ink);border-radius:16px;background:var(--bg);margin-top:8px}
+.ans.ok{border-color:var(--okc);background:var(--ok)}.ans.no{border-color:var(--red);background:var(--bad)}
+.hint{font-size:22px;margin-top:10px}
+.hintb{margin-top:10px;min-height:56px;padding:6px 18px;border-radius:30px;border:3px solid var(--ink);background:none;font-weight:800;cursor:pointer;font-size:21px}
+.fb{display:none;padding:16px;max-width:760px;width:100%;margin:0 auto;position:sticky;bottom:0;background:var(--bg)}
+.fb.on{display:block}
+.fb.good{background:var(--ok)}.fb.badb{background:var(--bad)}
+.fb p{margin:0 0 12px;font-size:28px;font-weight:800}
+.fb p small{display:block;font-size:22px;font-weight:700}
+.next{width:100%;min-height:78px;border-radius:20px;border:0;background:var(--red);color:#fff;font-size:30px;font-weight:800;cursor:pointer}
+.next:disabled{opacity:.35;cursor:default}
+.next.okb{background:var(--okc)}
+.gap{height:12px}
+.wide{width:100%}
+.fin{text-align:center;padding-top:24px}
+.fin .score{font-size:84px;font-weight:800;line-height:1}
+.fin .bigstar{width:150px;height:150px;margin:0 auto}
+.fin .bigstar.gray{opacity:.25;filter:grayscale(1)}
+.fin p{font-size:26px}
+.pop{animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.conf{position:fixed;top:-20px;width:14px;height:20px;z-index:40;pointer-events:none;will-change:transform;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.show{position:fixed;inset:0;z-index:30;background:#fff;color:#000;display:none;flex-direction:column;justify-content:center;padding:24px;gap:24px}
+.show.on{display:flex}
+.show p{margin:0;font-size:clamp(36px,8vw,64px);font-weight:800;line-height:1.15;white-space:pre-line;overflow-wrap:anywhere}
+.show .sq{font-size:clamp(26px,5vw,36px);font-weight:700}
+.show button{align-self:flex-start;min-height:66px;padding:8px 26px;border-radius:14px;border:4px solid #000;background:#fff;color:#000;font-weight:800}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+<h1>Ispanų kalba</h1>
+<div class="tabs" role="tablist">
+<button role="tab" id="tLearn" aria-selected="true">Pamokos</button>
+<button role="tab" id="tBook" aria-selected="false">Žodynėlis</button>
+</div>
+</div></header>
+
+<div class="wrap">
+<p class="nosound" id="nosound">Šiame telefone garsas neveikia. Skaitykite raudonas raides: taip žodis tariamas.</p>
+
+<section class="view on" id="vLearn">
+<div class="stats">
+<div class="stat"><b class="st" id="sStars">0</b><span>žvaigždutės</span></div>
+<div class="stat"><b id="sDays">0</b><span>dienų iš eilės</span></div>
+</div>
+<button class="cta res" id="resume"></button>
+<button class="cta" id="review"></button>
+<div class="inst" id="inst">
+<b>Įdėkite programėlę į telefono ekraną</b>
+<span id="instTxt">Tada ji atsidarys vienu paspaudimu, veiks be interneto, o pažanga nedings.</span>
+<div class="row"><button class="btn main" id="instBtn">Įdėti</button><button class="btn" id="instNo">Vėliau</button></div>
+</div>
+<div class="msg" id="lockMsg" role="status"></div>
+<div id="tracks"></div>
+</section>
+
+<section class="view" id="vBook">
+<button class="slow" id="slow" aria-pressed="true">Kalbėti lėtai</button>
+<section class="addr" aria-labelledby="ah">
+<h2 id="ah">Mūsų adresas</h2>
+<div id="aView"></div>
+<div class="row">
+<button class="btn main" id="aSay"></button>
+<button class="btn" id="aShow">Rodyti taksistui</button>
+<button class="btn" id="aEdit">Keisti</button>
+</div>
+<div class="edit" id="aForm">
+<label for="aText">Adresas ispaniškai</label>
+<textarea id="aText"></textarea>
+<small>Išsisaugo šiame telefone. Tarimas parašomas savaime.</small>
+<div class="row"><button class="btn main" id="aDone">Išsaugoti</button></div>
+</div>
+</section>
+<nav id="nav" aria-label="Skyriai"></nav>
+<p class="tip">Pabrauktas skiemuo tariamas stipriau.</p>
+<div id="list"></div>
+<div class="sos"><b>112</b>Pagalbos telefonas Ispanijoje: policija, greitoji, gaisrinė. Ten atsiliepia ir angliškai.</div>
+<details class="bk" id="bk">
+<summary>Pažangos atsarginė kopija</summary>
+<p>Pažanga saugoma šiame telefone. Jei keisite telefoną, nukopijuokite šį kodą ir įklijuokite naujame.</p>
+<textarea id="bkCode" readonly aria-label="Pažangos kodas"></textarea>
+<div class="row"><button class="btn" id="bkCopy">Kopijuoti kodą</button></div>
+<label for="bkIn">Įklijuokite kodą iš kito telefono</label>
+<textarea id="bkIn"></textarea>
+<div class="row"><button class="btn main" id="bkLoad">Atkurti pažangą</button></div>
+<p id="bkMsg" role="status"></p>
+</details>
+</section>
+</div>
+
+<div class="les" id="les" role="dialog" aria-label="Pamoka">
+<div class="ltop"><button class="x" id="lx" aria-label="Uždaryti pamoką">×</button><div class="dots" id="dots"></div></div>
+<div class="combo" id="combo" aria-live="polite"></div>
+<div class="lbody" id="lbody"></div>
+<div class="fb" id="fb"></div>
+</div>
+
+<div class="show" id="show" role="dialog" aria-label="Adresas taksistui">
+<p class="sq">Lléveme a esta dirección, por favor:</p>
+<p id="showText"></p>
+<button id="showClose">Uždaryti</button>
+</div>
+
+<script>
+{
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc400" stroke="#b88a00" stroke-width="1" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10H7zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>';
+
+/* Pamokos: [id, pavadinimas, aprašas, takas, frazės]. Frazė: [lietuviškai, ispaniškai, tarimas] */
+const TRACKS=[['Pagalba ir kasdienybė','Kaip pasikalbėti ir pasikviesti pagalbą'],['Darbas virtuvėje','Žodžiai restoranui ir kavinei']];
+const LV=[
+ ['l1','Mandagumas','Labas rytas, atsiprašau',0,[
+  ['Labas rytas, laba diena','Buenos días','*bue*nos *di*as'],
+  ['Labas vakaras (po pietų)','Buenas tardes','*bue*nas *tar*des'],
+  ['Labanakt','Buenas noches','*bue*nas *no*čes'],
+  ['Atsiprašau','Perdón','per*don*'],
+  ['Labai ačiū','Muchas gracias','*mu*čas *gra*sias']]],
+ ['l2','Pagalba: trumpai','Padėkite! Gaisras!',0,[
+  ['Padėkite!','¡Ayuda!','a*ju*da'],['Gaisras!','¡Fuego!','*fue*go'],['Skubu, tai rimta!','¡Es urgente!','es ur*chen*te'],
+  ['Nesuprantu','No entiendo','no en*tien*do'],['Aš nekalbu ispaniškai','No hablo español','no *a*blo espa*njol*']]],
+ ['l3','Pagalba: man bloga','Gydytojas, greitoji',0,[
+  ['Man bloga','Me encuentro mal','me en*kuen*tro mal'],['Man skauda čia','Me duele aquí','me *due*le a*ki*'],
+  ['Man reikia gydytojo','Necesito un médico','nese*si*to un *me*diko'],
+  ['Iškvieskite greitąją','Llame a una ambulancia','*ja*me a *u*na ambu*lan*sia'],
+  ['Iškvieskite policiją','Llame a la policía','*ja*me a la poli*si*a']]],
+ ['l4','Kas nutiko','Nukrito, nekvėpuoja',0,[
+  ['Jis (ji) nukrito','Se ha caído','se a ka*i*do'],['Nekvėpuoja','No respira','no res*pi*ra'],
+  ['Nereaguoja, neatsako','No responde','no res*pon*de'],['Aš pasiklydau','Me he perdido','me e per*di*do'],
+  ['Kur ligoninė?','¿Dónde está el hospital?','*don*de es*ta* el ospi*tal*']]],
+ ['l5','Mūsų adresas','Kur mes gyvename',0,[
+  ['Aš gyvenu čia','Vivo aquí','*bi*bo a*ki*'],['Mano adresas yra…','Mi dirección es…','mi direk*sion* es…'],
+  ['Trečias aukštas','Piso tres','*pi*so tres'],
+  ['Nuvežkite mane šiuo adresu','Lléveme a esta dirección, por favor','*je*beme a *es*ta direk*sion*, por fa*bor*']]],
+ ['l6','Parduotuvė ir kavinė','Kiek kainuoja?',0,[
+  ['Kiek kainuoja?','¿Cuánto cuesta?','*kuan*to *kues*ta'],['Galiu mokėti kortele?','¿Puedo pagar con tarjeta?','*pue*do pa*gar* kon tar*che*ta'],
+  ['Kavos, prašau','Un café, por favor','un ka*fe*, por fa*bor*'],
+  ['Sąskaitą, prašau','La cuenta, por favor','la *kuen*ta, por fa*bor*'],['Kur tualetas?','¿Dónde está el baño?','*don*de es*ta* el *ba*njo']]],
+ ['k1','Virtuvės daiktai','Peilis, lenta, keptuvė',1,[
+  ['Peilis','El cuchillo','el ku*či*jo'],['Pjaustymo lenta','La tabla','la *ta*bla'],['Keptuvė','La sartén','la sar*ten*'],
+  ['Puodas','La olla','la *o*ja'],['Orkaitė','El horno','el *or*no']]],
+ ['k2','Produktai','Svogūnas, česnakas, bulvė',1,[
+  ['Svogūnas','La cebolla','la se*bo*ja'],['Česnakas','El ajo','el *a*cho'],['Bulvė','La patata','la pa*ta*ta'],
+  ['Pomidoras','El tomate','el to*ma*te'],['Vištiena','El pollo','el *po*jo']]],
+ ['k3','Pjaustyti','Kubeliais, griežinėliais',1,[
+  ['Supjaustyk','Corta','*kor*ta'],['Kubeliais','En dados','en *da*dos'],['Griežinėliais','En rodajas','en ro*da*chas'],
+  ['Smulkiai sukapok','Pica fino','*pi*ka *fi*no'],['Nulupk','Pela','*pe*la']]],
+ ['k4','Gaminti','Virti, kepti, maišyti',1,[
+  ['Virti','Hervir','er*bir*'],['Kepti keptuvėje','Freír','fre*ir*'],['Kepti orkaitėje','Hornear','orne*ar*'],
+  ['Išplauk','Lava','*la*ba'],['Sumaišyk','Mezcla','*mes*kla']]],
+ ['k5','Patiekalai','Sriuba, salotos, žuvis',1,[
+  ['Sriuba','La sopa','la *so*pa'],['Salotos','La ensalada','la ensa*la*da'],['Žuvis','El pescado','el pes*ka*do'],
+  ['Mėsa','La carne','la *kar*ne'],['Desertas','El postre','el *pos*tre']]],
+ ['k6','Darbe su šefu','Taip, šefe! Paruošta!',1,[
+  ['Taip, šefe','Sí, chef','si šef'],['Paruošta!','¡Listo!','*lis*to'],['Atsargiai, karšta!','¡Cuidado, quema!','kui*da*do, *ke*ma'],
+  ['Kiek reikia?','¿Cuánto hace falta?','*kuan*to *a*se *fal*ta'],['Dar kartą, prašau','Otra vez, por favor','*o*tra bes, por fa*bor*']]]
+];
+const EXTRA=['kiti','Kiti žodžiai',[
+ ['Labas','Hola','*o*la'],['Taip','Sí','si'],['Ne','No','no'],['Ačiū','Gracias','*gra*sias'],['Prašau','Por favor','por fa*bor*'],
+ ['Viso gero','Adiós','a*dios*'],['Nėra už ką','De nada','de *na*da'],['Lėčiau, prašau','Más despacio, por favor','mas des*pa*sio, por fa*bor*'],
+ ['Mano vardas…','Me llamo…','me *ja*mo…'],['Aš iš Lietuvos','Soy de Lituania','soi de li*tua*nia'],['Vandens, prašau','Agua, por favor','*a*gua, por fa*bor*']]];
+const PRAISE=['Puiku!','Teisingai!','Labai gerai!','Nuostabu!','Taip ir toliau!','Kaip tikras ispanas!'];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pr=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const noArt=s=>s.replace(/^(el|la|los|las|un|una|en) /,'');
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+
+/* Prašome naršyklės neištrinti duomenų */
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+/* ---- balsas ---- */
+const ss=window.speechSynthesis;let slow=store.get('letai',true),voice=null,cur=null;
+function pick(){try{const v=ss.getVoices();voice=v.find(x=>/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){}}
+if(ss){pick();ss.onvoiceschanged=pick}else $('nosound').style.display='block';
+function say(text,btn){if(!ss)return;try{ss.cancel();if(ss.paused)ss.resume();const u=new SpeechSynthesisUtterance(text.replace(/…/g,''));u.lang='es-ES';if(voice)u.voice=voice;u.rate=slow?0.7:0.95;
+ if(cur)cur.classList.remove('on');cur=btn||null;if(cur)cur.classList.add('on');u.onend=u.onerror=()=>{if(btn)btn.classList.remove('on')};ss.speak(u)}catch(e){}}
+const playBtn=t=>ss?`<button class="play" data-say="${esc(t)}" aria-label="Klausyti: ${esc(t)}">${SPK}</button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b)});
+$('slow').setAttribute('aria-pressed',slow);
+$('slow').addEventListener('click',()=>{slow=!slow;store.set('letai',slow);$('slow').setAttribute('aria-pressed',slow)});
+
+/* ---- garsiniai signalai ---- */
+let ac=null;
+function tone(notes){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime+.01;
+ notes.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d*.8})}catch(e){}}
+const ding=()=>tone([[660,.15],[880,.25]]),buzz=()=>tone([[220,.3]]),fanfare=()=>tone([[523,.15],[659,.15],[784,.15],[1047,.4]]),click=()=>tone([[500,.05]]);
+
+/* ---- skirtukai ---- */
+let bookDrawn=false;
+function tab(learn){$('tLearn').setAttribute('aria-selected',learn);$('tBook').setAttribute('aria-selected',!learn);$('vLearn').classList.toggle('on',learn);$('vBook').classList.toggle('on',!learn);if(!learn)drawBook();scrollTo(0,0)}
+$('tLearn').addEventListener('click',()=>tab(true));$('tBook').addEventListener('click',()=>tab(false));
+
+/* ---- adresas ---- */
+const U='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' ');
+const T=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const H=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+const n99=n=>n<30?U[n]:T[Math.floor(n/10)]+(n%10?' y '+U[n%10]:'');
+const n999=n=>n<100?n99(n):n===100?'cien':H[Math.floor(n/100)]+(n%100?' '+n99(n%100):'');
+const num=n=>{if(n<1000)return n999(n);const k=Math.floor(n/1000),r=n%1000;return (k===1?'mil':n999(k)+' mil')+(r?' '+n999(r):'')};
+const ORD={m:['primero','segundo','tercero','cuarto','quinto','sexto','séptimo','octavo','noveno','décimo'],f:['primera','segunda','tercera','cuarta','quinta','sexta','séptima','octava','novena','décima']};
+const LET={a:'a',b:'be',c:'ce',d:'de',e:'e',f:'efe',g:'ge',h:'hache',i:'i',j:'jota',k:'ka',l:'ele',m:'eme',n:'ene','ñ':'eñe',o:'o',p:'pe',q:'cu',r:'erre',s:'ese',t:'te',u:'u',v:'uve',w:'uve doble',x:'equis',y:'i griega',z:'zeta'};
+const ABBR=[[/\bc\/\s*/gi,'calle '],[/\bavda?\.?(?=\s)/gi,'avenida'],[/\bpza\.?(?=\s)|\bpl\.(?=\s)/gi,'plaza'],[/\bn\.?\s?º|\bnº|\bnúm\.?(?=\s)/gi,'número '],[/\besc\.?(?=\s)/gi,'escalera'],[/\bdcha\.?/gi,'derecha'],[/\bizq(da)?\.?/gi,'izquierda'],[/\bpta\.?(?=\s)/gi,'puerta']];
+function spoken(t){let s=' '+t+' ';ABBR.forEach(([r,w])=>s=s.replace(r,w));
+ s=s.replace(/(\d{1,2})\s?([ºª])/g,(m,d,g)=>{const n=+d;return n>=1&&n<=10?ORD[g==='º'?'m':'f'][n-1]:m});
+ s=s.replace(/\d{5,}/g,m=>' '+m.split('').map(d=>U[+d]).join(' ')+' ');
+ s=s.replace(/\d+/g,m=>' '+num(+m)+' ');
+ s=s.replace(/(^|[\s,.\-])([a-zñ])(?=[\s,.\-]|$)/gi,(m,p,l)=>p+LET[l.toLowerCase()]);
+ return s.replace(/[ \t]+/g,' ').replace(/ ,/g,',').trim()}
+function lt(w){let s=w.toLowerCase();
+ s=s.replace(/ch/g,'Č').replace(/ll/g,'Y').replace(/ñ/g,'Ñ').replace(/qu(?=[eéií])/g,'K').replace(/gü/g,'GV').replace(/gu(?=[eéií])/g,'G')
+  .replace(/g(?=[eéií])/g,'H').replace(/c(?=[eéií])/g,'S').replace(/z/g,'S').replace(/c/g,'K').replace(/j/g,'H').replace(/h/g,'')
+  .replace(/x/g,'KS').replace(/v/g,'B').replace(/y(?=$|[^aeiouáéíóú])/g,'I').replace(/y/g,'Y').replace(/rr/g,'R');
+ return s.replace(/Č/g,'č').replace(/Y/g,'j').replace(/Ñ/g,'nj').replace(/KS/g,'ks').replace(/K/g,'k').replace(/GV/g,'gv').replace(/G/g,'g')
+  .replace(/H/g,'ch').replace(/S/g,'s').replace(/B/g,'b').replace(/I/g,'i').replace(/R/g,'r')
+  .replace(/[áà]/g,'a').replace(/[éè]/g,'e').replace(/í/g,'i').replace(/ó/g,'o').replace(/[úü]/g,'u')}
+const toLt=t=>t.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g,lt);
+
+/* Adresą galima perduoti nuoroda: ...#adresas=Calle%20... (išsaugomas telefone, nuoroda išvaloma) */
+let addr=store.get('adresas2','');
+if(/^#adresas=/.test(location.hash)){try{addr=decodeURIComponent(location.hash.slice(9)).trim();store.set('adresas2',addr)}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+const addrPhrase=()=>'Vivo en '+spoken(addr).replace(/\n/g,', ');
+function drawAddr(){const has=addr.trim()!=='';
+ $('aView').innerHTML=has?`<div class="es" lang="es">${esc(addr)}</div><div class="lt">${esc(toLt(spoken(addr)))}</div>`:'<div>Adresas neįrašytas. Paspauskite „Keisti“.</div>';
+ $('aSay').innerHTML=SPK+'Klausyti';$('aSay').style.display=ss&&has?'':'none';$('aShow').style.display=has?'':'none'}
+$('aEdit').addEventListener('click',()=>{$('aText').value=addr;$('aForm').classList.toggle('on')});
+$('aDone').addEventListener('click',()=>{addr=$('aText').value.trim();store.set('adresas2',addr);$('aForm').classList.remove('on');drawAddr()});
+$('aSay').addEventListener('click',()=>say(addrPhrase(),$('aSay')));
+$('aShow').addEventListener('click',()=>{$('showText').textContent=addr;$('show').classList.add('on')});
+$('showClose').addEventListener('click',()=>$('show').classList.remove('on'));
+$('aText').value=addr;
+
+/* ---- žodynėlis (piešiamas tik atidarius) ---- */
+const BOOK=[...LV.map(l=>[l[0],l[1],l[4]]),EXTRA];
+function drawBook(){if(bookDrawn)return;bookDrawn=true;drawAddr();
+ $('nav').innerHTML=BOOK.map(c=>`<a href="#${c[0]}">${esc(c[1])}</a>`).join('');
+ $('list').innerHTML=BOOK.map(c=>`<h2 class="cat" id="${c[0]}">${esc(c[1])}</h2>`+c[2].map(p=>
+  `<div class="card"><div><div class="lt">${esc(p[0])}</div><div class="es" lang="es">${esc(p[1])}</div><div class="pr">${pr(p[2])}</div></div>${playBtn(p[1])}</div>`).join('')).join('')}
+$('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth'})});
+
+/* ---- būsena ---- */
+let best=store.get('geriausi',{}),days=store.get('dienos',[]),miss=store.get('klaidos',{}),stars=store.get('zv',null);
+if(!stars){stars={};LV.forEach(l=>{if((best[l[0]]|0)>=l[4].length*2)stars[l[0]]=true});store.set('zv',stars)}
+const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function markDay(){const t=dkey(new Date());if(!days.includes(t)){days.push(t);days=days.slice(-400);store.set('dienos',days)}}
+function streak(){let n=0;const d=new Date();if(!days.includes(dkey(d)))d.setDate(d.getDate()-1);while(days.includes(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+const isStar=i=>!!stars[LV[i][0]];
+const prevIn=i=>{for(let k=i-1;k>=0;k--)if(LV[k][3]===LV[i][3])return k;return -1};
+const isOpen=i=>{const p=prevIn(i);return p<0||isStar(p)};
+const learned=()=>LV.filter((l,i)=>isStar(i)).flatMap(l=>l[4]);
+function drawCta(){
+ const s=store.get('pamoka',null),r=$('resume');let name=null;
+ if(s&&s.quiz){name=s.review?(s.practice?'Greita treniruotė':'Sunkių žodžių kartojimas'):(LV.find(l=>l[0]===s.id)||[])[1]}
+ if(name){const done=s.res.filter(v=>v!=null).length;r.innerHTML=`<b>Tęsti nebaigtą pamoką</b><span>„${esc(name)}“: atsakyta ${done} iš ${s.quiz.length}</span>`;r.classList.add('on')}
+ else{r.classList.remove('on');if(s)store.del('pamoka')}
+ const mc=Object.keys(miss).length,rv=$('review'),lw=learned().length;
+ if(mc){rv.innerHTML=`<b>Pakartoti sunkius žodžius</b><span>Žodžių, kuriuose buvo klaidų: ${mc}. Kartojant jie dings iš sąrašo.</span>`;rv.classList.add('on')}
+ else if(lw>=3){rv.innerHTML=`<b>Greita treniruotė</b><span>5 atsitiktiniai jau išmokti žodžiai, kad neužsimirštų.</span>`;rv.classList.add('on')}
+ else rv.classList.remove('on')}
+function drawLevels(){
+ $('sStars').textContent=LV.filter((l,i)=>isStar(i)).length+' / '+LV.length;$('sDays').textContent=streak();drawCta();
+ $('tracks').innerHTML=TRACKS.map((t,ti)=>{const idx=LV.map((l,i)=>i).filter(i=>LV[i][3]===ti);const next=idx.find(i=>!isStar(i));let n=0;
+  return `<h2 class="track">${esc(t[0])}</h2><p class="trackp">${esc(t[1])}</p><div class="lvls">`+idx.map(i=>{n++;const l=LV[i],b=best[l[0]],st=isStar(i),op=isOpen(i),Q=qLen(i);
+   const status=st?`Žvaigždutė gauta: ${Q} iš ${Q}`:b!=null?`Geriausias: ${Math.min(b,Q)} iš ${Q}. Žvaigždutei reikia ${Q} iš ${Q}`:op?'Dar nebandyta':'Užrakinta';
+   const w=st?100:Math.min(100,(b|0)/Q*100);
+   return `<button class="lvl${st?' star':''}${i===next&&op?' nextl':''}${op?'':' lock'}" data-l="${i}"><span class="n">${st?STAR:op?n:LOCK}</span><span><span class="t">${esc(l[1])}</span><span class="s">${status}</span><span class="mbar"><i style="width:${w}%"></i></span>${i===next&&op?`<span class="go">${b!=null?'Bandyti dar kartą':'Pradėti'}</span>`:''}</span></button>`}).join('')+'</div>'}).join('')}
+$('tracks').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(!b)return;const i=+b.dataset.l;
+ if(!isOpen(i)){const m=$('lockMsg');m.textContent=`Ši pamoka atsirakins, kai pamokoje „${LV[prevIn(i)][1]}“ gausite žvaigždutę (visi atsakymai teisingi).`;m.classList.add('on');m.scrollIntoView({block:'center'});return}
+ $('lockMsg').classList.remove('on');
+ const s=store.get('pamoka',null);if(s&&!s.review&&s.id===LV[i][0]){resumeSaved();return}
+ start(i,true)});
+function startReview(){const m=Object.values(miss);
+ if(m.length){begin({items:shuffle(m).slice(0,5),review:true});return}
+ const lw=learned();if(lw.length>=3)begin({items:shuffle(lw).slice(0,5),review:true,practice:true})}
+$('review').addEventListener('click',startReview);
+$('resume').addEventListener('click',resumeSaved);
+
+/* ---- pamoka ---- */
+const ALL=[...LV.flatMap(l=>l[4]),...EXTRA[2]];
+let L=null;
+function itemsOf(i){const it=LV[i][4].slice();if(LV[i][0]==='l5'){it.push(addr.trim()?['Aš gyvenu: '+addr.replace(/\n/g,', '),addrPhrase(),toLt(addrPhrase())]:EXTRA[2][7])}return it}
+const words=p=>norm(p[1]).split(' ').filter(Boolean);
+const canType=p=>!/…/.test(p[1])&&norm(p[1]).length<=16;
+const canTiles=p=>words(p).length>=3&&words(p).length<=8;
+const pairItems=items=>items.filter(p=>p[1].length<=22&&p[0].length<=28);
+const quizLen=items=>items.length*2+(pairItems(items).length>=3?1:0);
+const qLen=i=>quizLen(itemsOf(i));
+/* 1 ratas: atpažinti (pamatyti arba tik išgirsti). 2 ratas: pačiam pasakyti – parašyti, sudėlioti arba išsirinkti. Pabaigoje – poros */
+function makeQuiz(items){const ear=!!(ss&&voice);
+ const r1=shuffle(items.map((p,k)=>k)).map((k,n)=>({t:ear&&n%2===1?'ear':'lt',k}));
+ const r2=shuffle(items.map((p,k)=>k)).map((k,n)=>{const p=items[k];let t=['type','tiles','es'][n%3];
+  if(t==='type'&&!canType(p))t=canTiles(p)?'tiles':'es';else if(t==='tiles'&&!canTiles(p))t='es';return {t,k}});
+ const q=r1.concat(r2);if(pairItems(items).length>=3)q.push({t:'pairs',k:-1});return q}
+function start(i,intro){begin({i,items:itemsOf(i),intro})}
+function begin(o){
+ L={i:o.i,review:!!o.review,practice:!!o.practice,items:o.items,quiz:o.quiz||makeQuiz(o.items),pos:o.pos||0,res:o.res||[],combo:0};
+ const n=o.introLeft!=null?o.introLeft:(o.intro?o.items.length:0);L.intro=L.items.slice(L.items.length-n);
+ if(L.res[L.pos]!=null)L.pos++;
+ $('les').classList.add('on');document.body.style.overflow='hidden';
+ try{if(!(history.state&&history.state.les))history.pushState({les:1},'')}catch(e){}
+ step()}
+function save(){if(!L)return;store.set('pamoka',{id:L.review?null:LV[L.i][0],review:L.review,practice:L.practice,items:L.items,quiz:L.quiz.map(x=>({t:x.t,k:x.k})),pos:L.pos,res:L.res,introLeft:L.intro.length})}
+function resumeSaved(){const s=store.get('pamoka',null);if(!s||!s.quiz)return;
+ const i=s.review?undefined:LV.findIndex(l=>l[0]===s.id);if(!s.review&&i<0){store.del('pamoka');drawLevels();return}
+ begin({...s,i})}
+function hideLes(){$('les').classList.remove('on');document.body.style.overflow='';if(ss)ss.cancel();L=null;drawLevels()}
+function close(){hideLes();try{if(history.state&&history.state.les)history.back()}catch(e){}}
+try{if(history.state&&history.state.les)history.replaceState(null,'')}catch(e){}
+addEventListener('popstate',()=>{if(L)hideLes()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('show').classList.contains('on'))$('show').classList.remove('on');else if(L)close()});
+$('lx').addEventListener('click',close);
+function drawDots(){$('dots').innerHTML=L.quiz.map((_,k)=>{const r=L.res[k];return `<i class="${r===true?'ok':r===false?'no':''}${!L.intro.length&&k===L.pos?' cur':''}">${r===true?'✓':r===false?'✗':''}</i>`}).join('')}
+function opts(p){const o=shuffle(L.items.filter(x=>x!==p&&x[0]!==p[0]&&x[1]!==p[1])).slice(0,2);let guard=0;
+ while(o.length<2&&guard++<50){const r=rnd(ALL);if(r[0]!==p[0]&&r[1]!==p[1]&&!o.some(x=>x[1]===r[1]))o.push(r)}
+ return shuffle([p,...o])}
+function setFb(html,cls){const fb=$('fb');fb.className='fb on'+(cls?' '+cls:'');fb.innerHTML=html}
+function top(){scrollTo(0,0);$('les').scrollTop=0}
+function autoplay(t){const pb=$('lbody').querySelector('.play');if(pb)setTimeout(()=>{if(L)say(t,pb)},250)}
+function step(){drawDots();$('fb').className='fb';const b=$('lbody');save();
+ if(L.intro.length){const p=L.intro[0];const n=L.items.length-L.intro.length+1;$('combo').textContent='';
+  b.innerHTML=`<div class="kick">Naujas žodis ${n} iš ${L.items.length}</div><div class="q">${esc(p[0])}</div><div class="hear">${playBtn(p[1])}<div><div class="big" lang="es">${esc(p[1])}</div><div class="pr">${pr(p[2])}</div></div></div><p class="tip">Paklausykite ir garsiai pakartokite du kartus.</p>`;
+  setFb('<button class="next" id="go">Toliau</button>');$('go').addEventListener('click',()=>{L.intro.shift();step()});autoplay(p[1]);top();return}
+ const x=L.quiz[L.pos];if(!x){finish();return}
+ const p=L.items[x.k],head=`<div class="kick">Klausimas ${L.pos+1} iš ${L.quiz.length}</div>`;
+ if(x.t==='lt'){
+  b.innerHTML=head+`<div class="q">Ką tai reiškia?</div><div class="hear">${playBtn(p[1])}<div><div class="big" lang="es">${esc(p[1])}</div><div class="pr">${pr(p[2])}</div></div></div><div class="opts">${opts(p).map(o=>`<button class="opt" data-ok="${o===p}"><b>${esc(o[0])}</b></button>`).join('')}</div>`;
+  autoplay(p[1]);
+ }else if(x.t==='ear'){
+  b.innerHTML=head+`<div class="q">Ką išgirdote?</div><div class="hear ear">${playBtn(p[1])}<div class="hid" id="earTxt"><div class="big" lang="es">${esc(p[1])}</div><div class="pr">${pr(p[2])}</div></div></div><button class="hintb" id="reveal">Neišgirdau, rodyti žodį</button><div class="opts">${opts(p).map(o=>`<button class="opt" data-ok="${o===p}"><b>${esc(o[0])}</b></button>`).join('')}</div>`;
+  $('reveal').addEventListener('click',()=>{$('earTxt').classList.remove('hid');$('reveal').remove()});
+  autoplay(p[1]);
+ }else if(x.t==='es'){
+  b.innerHTML=head+`<div class="q">Kaip pasakyti ispaniškai:<br>„${esc(p[0])}“?</div><div class="opts">${opts(p).map(o=>`<button class="opt" data-ok="${o===p}" data-es="${esc(o[1])}"><b lang="es">${esc(o[1])}</b><span>${pr(o[2])}</span></button>`).join('')}</div>`;
+ }else if(x.t==='tiles'){
+  const w=p[1].replace(/[¡!¿?,.…]/g,'').split(/\s+/).filter(Boolean);x.w=w;x.pick=[];
+  b.innerHTML=head+`<div class="q">Sudėliokite sakinį:<br>„${esc(p[0])}“</div><div class="built" id="built" aria-label="Jūsų sakinys"></div><div class="bank" id="bank">${shuffle(w.map((t,k)=>[t,k])).map(([t,k])=>`<button class="tile" data-k="${k}" lang="es">${esc(t)}</button>`).join('')}</div><p class="tip">Spauskite žodžius iš eilės. Paspaudus žodį viršuje, jis grįžta atgal.</p>`;
+  setFb('<button class="next" id="chk" disabled>Tikrinti</button>');$('chk').addEventListener('click',checkTiles);
+ }else if(x.t==='pairs'){
+  x.set=shuffle(pairItems(L.items)).slice(0,4).map(q=>L.items.indexOf(q));x.done=0;x.sel=null;x.err=0;
+  b.innerHTML=head+`<div class="q">Sujunkite poras</div><p class="tip">Paspauskite lietuvišką žodį, tada jo vertimą ispaniškai.</p><div class="pairs"><div class="pcol">${shuffle(x.set).map(k=>`<button class="pt" data-side="l" data-k="${k}">${esc(L.items[k][0])}</button>`).join('')}</div><div class="pcol">${shuffle(x.set).map(k=>`<button class="pt" data-side="r" data-k="${k}" lang="es">${esc(L.items[k][1])}</button>`).join('')}</div></div>`;
+ }else{
+  b.innerHTML=head+`<div class="q">Parašykite ispaniškai:<br>„${esc(p[0])}“</div><div class="hear sm">${playBtn(p[1])}<div class="pr">${pr(p[2])}</div></div><input class="ans" id="ans" lang="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Jūsų atsakymas"><button class="hintb" id="hintb">Rodyti pirmas raides</button><div class="hint" id="hint"></div><p class="tip">Ispaniškų ženklų (á, ñ) rašyti nebūtina.</p>`;
+  setFb('<button class="next" id="chk">Tikrinti</button>');$('chk').addEventListener('click',checkType);
+  $('ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkType()}});
+  $('hintb').addEventListener('click',()=>{const s=p[1].replace(/[¡¿]/g,'');$('hint').innerHTML='Prasideda: <b lang="es">'+esc(s.split(' ').map(w=>w.slice(0,2)).join('… '))+'…</b>'});
+ }
+ top()}
+function result(ok,extra){const x=L.quiz[L.pos],p=L.items[x.k];L.res[L.pos]=ok;drawDots();
+ if(ok){ding();L.combo++;$('combo').textContent=L.combo>=3?`Iš eilės teisingai: ${L.combo}`:'';
+  if(L.review&&p)delete miss[p[1]];
+  setFb(`<p>${rnd(PRAISE)}${extra?`<small>${extra}</small>`:''}</p><button class="next okb" id="go">Toliau</button>`,'good')}
+ else{buzz();L.combo=0;$('combo').textContent='';miss[p[1]]=p;
+  setFb(`<p>Ne visai. Teisingai:<small lang="es">${esc(p[1])} – ${esc(p[0])}</small></p><button class="next" id="go">Toliau</button>`,'badb');setTimeout(()=>{if(L)say(p[1])},500)}
+ store.set('klaidos',miss);save();
+ const e=$('earTxt');if(e)e.classList.remove('hid');const rv=$('reveal');if(rv)rv.remove();
+ $('go').addEventListener('click',()=>{L.pos++;step()});$('go').focus({preventScroll:true});$('fb').scrollIntoView({block:'end'})}
+function pairTap(t){const x=L.quiz[L.pos];if(t.disabled)return;
+ if(t.dataset.side==='r')say(L.items[+t.dataset.k][1]);
+ if(!x.sel||x.sel.dataset.side===t.dataset.side){if(x.sel)x.sel.classList.remove('sel');x.sel=t;t.classList.add('sel');if(t.dataset.side==='l')click();return}
+ const a=x.sel;x.sel=null;a.classList.remove('sel');
+ if(a.dataset.k===t.dataset.k){[a,t].forEach(b=>{b.classList.add('ok','pop');b.disabled=true});x.done++;
+  if(x.done===x.set.length)setTimeout(()=>{if(L)result(true,x.err?`Klaidų: ${x.err}, bet visos poros sujungtos!`:'Visos poros be klaidų!')},350);else ding()}
+ else{x.err++;buzz();[a,t].forEach(b=>{b.classList.add('no','shake');setTimeout(()=>b.classList.remove('no','shake'),500)})}}
+$('lbody').addEventListener('click',e=>{
+ if(!L)return;const x=L.quiz[L.pos],open=!L.intro.length&&x&&L.res[L.pos]==null;
+ const pt=e.target.closest('.pt');if(pt&&open&&x.t==='pairs'){pairTap(pt);return}
+ const t=e.target.closest('.tile');
+ if(t&&open&&x.t==='tiles'){click();
+  if(t.parentNode.id==='bank'){x.pick.push(+t.dataset.k);t.classList.add('used')}else{x.pick.splice(x.pick.indexOf(+t.dataset.k),1);$('bank').querySelector(`[data-k="${t.dataset.k}"]`).classList.remove('used')}
+  $('built').innerHTML=x.pick.map(k=>`<button class="tile" data-k="${k}" lang="es">${esc(x.w[k])}</button>`).join('');
+  $('chk').disabled=x.pick.length!==x.w.length;return}
+ const o=e.target.closest('.opt');if(!o||o.disabled||!open)return;
+ const ok=o.dataset.ok==='true';
+ $('lbody').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.ok==='true')b.classList.add('ok','pop')});
+ if(!ok)o.classList.add('no','shake');else if(o.dataset.es)say(o.dataset.es);
+ result(ok)});
+function checkTiles(){const x=L.quiz[L.pos];if(L.res[L.pos]!=null)return;const ok=norm(x.pick.map(k=>x.w[k]).join(' '))===norm(x.w.join(' '));
+ $('built').classList.add(ok?'ok':'no');$('bank').querySelectorAll('.tile').forEach(b=>b.disabled=true);$('built').querySelectorAll('.tile').forEach(b=>b.disabled=true);
+ if(ok)say(L.items[x.k][1]);else $('built').classList.add('shake');result(ok)}
+function checkType(){const x=L.quiz[L.pos],p=L.items[x.k],inp=$('ans');if(L.res[L.pos]!=null)return;const a=norm(inp.value),c=norm(p[1]);if(!a){inp.focus();return}
+ let ok=false,extra='';
+ if(a===c)ok=true;
+ else if(noArt(a)===noArt(c)&&noArt(c)!==c){ok=true;extra='Su žodeliu priekyje: '+esc(p[1])}
+ else if(c.length>5&&lev(a,c)===1){ok=true;extra='Beveik tobulai! Rašoma: '+esc(p[1])}
+ inp.readOnly=true;inp.blur();inp.classList.add(ok?'ok':'no');if(!ok)inp.classList.add('shake');else say(p[1]);$('hintb').disabled=true;result(ok,extra)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#ffc400','#c8102e','#1f7a2e','#1e5bd8'],f=document.createDocumentFragment();
+ for(let k=0;k<50;k++){const s=document.createElement('i');s.className='conf';s.style.left=Math.random()*100+'vw';s.style.background=c[k%4];s.style.animationDuration=(1.8+Math.random()*1.6)+'s';s.style.animationDelay=Math.random()*.6+'s';s.addEventListener('animationend',()=>s.remove());f.appendChild(s)}
+ document.body.appendChild(f)}
+function finish(){const Q=L.quiz.length,score=L.res.filter(v=>v===true).length,perfect=score===Q;markDay();drawDots();$('combo').textContent='';store.del('pamoka');
+ if(L.review){
+  const left=Object.keys(miss).length;
+  $('lbody').innerHTML=`<div class="fin"><div class="score">${score} iš ${Q}</div><p>${L.practice?(perfect?'Puiki treniruotė! Viskas atsimenama.':'Gera treniruotė! Klaidos pateko į kartojimą.'):left?`Dar liko pakartoti: ${left} žodž.`:'Visi sunkūs žodžiai pakartoti!'}</p></div>`;
+  if(perfect){fanfare();confetti()}
+  setFb('<button class="next" id="more">Dar kartą</button><div class="gap"></div><button class="btn wide" id="bk">Grįžti į pamokas</button>');
+  $('more').addEventListener('click',startReview);$('bk').addEventListener('click',close);top();return}
+ const key=LV[L.i][0],prev=best[key];if(prev==null||score>prev){best[key]=score;store.set('geriausi',best)}
+ if(perfect){stars[key]=true;store.set('zv',stars);L.items.forEach(p=>delete miss[p[1]]);store.set('klaidos',miss)}
+ let nx=null;for(let k=L.i+1;k<LV.length;k++)if(LV[k][3]===LV[L.i][3]){nx=k;break}
+ $('lbody').innerHTML=`<div class="fin"><div class="bigstar${perfect?' pop':' gray'}">${STAR}</div><div class="score">${score} iš ${Q}</div>`+
+  (perfect?`<p><b>Žvaigždutė jūsų!</b> Viskas teisingai.${nx!==null?'<br>Atsirakino nauja pamoka.':'<br>Šis skyrius baigtas!'}</p>`
+   :`<p>Žvaigždutei reikia <b>${Q} iš ${Q}</b>.<br>Liko ${Q-score}. Pabandykite dar kartą, tikrai pavyks!</p>`)+`</div>`;
+ if(perfect){fanfare();confetti()}
+ setFb((perfect?(nx!==null?`<button class="next okb" id="nx">Kita pamoka: ${esc(LV[nx][1])}</button>`:''):`<button class="next" id="again">Bandyti dar kartą</button><div class="gap"></div><button class="btn wide" id="rev">Pirma peržiūrėti žodžius</button>`)+'<div class="gap"></div><button class="btn wide" id="bk">Grįžti į pamokas</button>');
+ const i=L.i;
+ if($('nx'))$('nx').addEventListener('click',()=>start(nx,true));
+ if($('again'))$('again').addEventListener('click',()=>start(i,false));
+ if($('rev'))$('rev').addEventListener('click',()=>start(i,true));
+ $('bk').addEventListener('click',close);top()}
+
+/* ---- atsarginė kopija ---- */
+const BK_KEYS=['geriausi','zv','dienos','klaidos','adresas2','letai'];
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+$('bk').addEventListener('toggle',()=>{if(!$('bk').open)return;const o={};BK_KEYS.forEach(k=>o[k]=store.get(k,null));$('bkCode').value='ES1:'+b64e(JSON.stringify(o))});
+$('bkCopy').addEventListener('click',()=>{const t=$('bkCode');t.select();let ok=false;
+ try{navigator.clipboard.writeText(t.value).then(()=>$('bkMsg').textContent='Nukopijuota.',()=>{document.execCommand('copy');$('bkMsg').textContent='Nukopijuota.'});ok=true}catch(e){}
+ if(!ok){try{document.execCommand('copy');$('bkMsg').textContent='Nukopijuota.'}catch(e){}}});
+let bkArm=false;
+$('bkLoad').addEventListener('click',()=>{const m=$('bkMsg');let o;
+ try{const v=$('bkIn').value.trim();if(!/^ES1:/.test(v))throw 0;o=JSON.parse(b64d(v.slice(4)));if(!o||typeof o!=='object'||!('geriausi' in o))throw 0}catch(e){m.textContent='Kodas netinka. Patikrinkite, ar nukopijuotas visas.';return}
+ if(!bkArm){bkArm=true;$('bkLoad').textContent='Tikrai? Paspauskite dar kartą';m.textContent='Dabartinė pažanga šiame telefone bus pakeista.';return}
+ BK_KEYS.forEach(k=>{if(o[k]!=null)store.set(k,o[k]);else store.del(k)});store.del('pamoka');location.reload()});
+
+/* ---- įdėjimas į pradžios ekraną ---- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+function showInst(){if(standalone||store.get('nediegti',false))return;$('inst').classList.add('on')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instBtn').style.display='';showInst()});
+if(ios&&!standalone){$('instTxt').textContent='Safari apačioje paspauskite „Bendrinti“ (kvadratėlis su rodykle aukštyn), tada „Į pradžios ekraną“. Tada programėlė atsidarys vienu paspaudimu ir pažanga nedings.';$('instBtn').style.display='none';showInst()}
+$('instBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('inst').classList.remove('on')});
+$('instNo').addEventListener('click',()=>{store.set('nediegti',true);$('inst').classList.remove('on')});
+addEventListener('appinstalled',()=>$('inst').classList.remove('on'));
+
+drawLevels();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
